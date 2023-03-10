@@ -1,3 +1,5 @@
+# Directory Structure
+
     .
     ├── app                   # the server - logic, classes and objects
     |   ├── api                 # code related to handling external requests
