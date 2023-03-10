@@ -1,4 +1,5 @@
 # Prerequisites
+
 knowledge of linux, python, and databases will certainly help, but are by no
 means required.
 
@@ -10,9 +11,11 @@ this guide will be targetted towards ubuntu - other distros may have slightly
 different setup processes.
 
 # Requirements
+
 bancho.py is a ~15,000 line codebase built on the shoulder of giants.
 
 we aim to minimize our dependencies, but still rely on ones such as
+
 - python (programming language)
 - mysql (relational database)
 - redis (in memory database)
@@ -24,16 +27,20 @@ we aim to minimize our dependencies, but still rely on ones such as
 as well as some others.
 
 # Docker installation
+
 for ease of use, we recommend you to use this method.
 
 all the dependencies are all retrieved by and contained within docker containers. all you need to install on your system is docker and docker-compose, and ensure that your user is a member of the docker group. if your package manager doesn't do that for you, you may need to log out and back in.
 ## installing bancho.py's requirements
+
 ```sh
 # install docker and docker-compose
 sudo apt install -y docker \
                     docker-compose
 ```
+
 ## download the osu! server codebase onto your machine
+
 ```sh
 # clone bancho.py's repository
 git clone https://github.com/osuAkatsuki/bancho.py
@@ -41,9 +48,12 @@ git clone https://github.com/osuAkatsuki/bancho.py
 # enter bancho.py's new directory
 cd bancho.py
 ```
+
 ## configuring bancho.py
+
 all configuration for the osu! server (bancho.py) itself can be done from the
 `.env` file. we provide an example `.env.example` file which you can use as a base.
+
 ```sh
 # create a configuration file from the sample provided
 cp .env.example .env
@@ -55,7 +65,9 @@ cp .env.example .env
 # open the configuration file for editing
 nano .env
 ```
+
 ## configuring a reverse proxy (we'll use nginx)
+
 ```sh
 # copy the example nginx configuration file
 cp ext/nginx.conf.example ext/nginx.conf
@@ -76,6 +88,7 @@ docker-compose up -d
 ```
 
 additionally, these commands could help you in case you need to know the status of the containers
+
 ```sh
 # list containers
 docker container ls
@@ -87,10 +100,13 @@ docker container ls
 # - docker container logs banchopy-mysql-1
 docker container logs <container_name>
 ```
+
 for more information, see the [docker-cli documentation](https://docs.docker.com/engine/reference/commandline/cli/).
 
 # Manual installation
+
 ## installing bancho.py's requirements
+
 ```sh
 # python3.9 is often not available natively,
 # but we can rely on deadsnakes to provide it.
@@ -120,6 +136,7 @@ make install
 ```
 
 ## creating a database for bancho.py
+
 you will need to create a database for bancho.py to store persistent data.
 
 the server uses this database to store metadata & logs, such as user accounts
@@ -142,6 +159,7 @@ from this mysql shell, we'll want to create a database, create a user account,
 and give the user full permissions to the database.
 
 then, later on, we'll configure bancho.py to use this database as well.
+
 ```sql
 # you'll need to change:
 # - YOUR_DB_NAME
@@ -179,6 +197,7 @@ for example, an individual score in the scores table.
 
 this base state of the database is stored in `migrations/base.sql`; it's a bunch of
 sql commands that can be run in sequence to create the base state we want.
+
 ```sh
 # you'll need to change:
 # - YOUR_DB_NAME
@@ -189,6 +208,7 @@ sql commands that can be run in sequence to create the base state we want.
 mysql -u YOUR_DB_USER -p YOUR_DB_NAME < migrations/base.sql
 
 ```
+
 ## configuring a reverse proxy (we'll use nginx)
 bancho.py relies on a reverse proxy for tls (https) support, and for ease-of-use
 in terms of configuration. nginx is an open-source and efficient web server we'll
@@ -209,8 +229,10 @@ sudo nginx -s reload
 ```
 
 ## configuring bancho.py
+
 all configuration for the osu! server (bancho.py) itself can be done from the
 `.env` file. we provide an example `.env.example` file which you can use as a base.
+
 ```sh
 # create a configuration file from the sample provided
 cp .env.example .env
@@ -237,8 +259,10 @@ and you should see something along the lines of:
 ![tada](https://cdn.discordapp.com/attachments/616400094408736779/993705619498467369/ld-iZXysVXqwhM8.png)
 
 # enabling https traffic
+
 ## using cloudflare full (strict)
-first of all you need a cloudflare account, to create one go to https://dash.cloudflare.com/sign-up, enter your email and password and click on `create account`
+
+first of all you need a cloudflare account, to create one go to <https://dash.cloudflare.com/sign-up>, enter your email and password and click on `create account`
 
 ![Step 1](https://github.com/osuAkatsuki/bancho.py/blob/master/.github/images/ssl_cf_1.png)
 
@@ -337,6 +361,7 @@ sudo certbot certonly \
 ```
 
 ## enabling cloudflare geolocation data
+
 You have to go to the cloudflare dashboard and go to Rules > Transform rules, after that click on managed transforms and activate `add visitor location headers`.
 
 ![Enabling CF geolocation data](https://github.com/osuAkatsuki/bancho.py/blob/master/.github/images/cf_geoloc.png)
