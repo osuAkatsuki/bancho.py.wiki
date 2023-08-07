@@ -1,7 +1,10 @@
+# Post setup
 
-# enabling https traffic
+## Diese Seite ist noch nicht übersetzt
 
-## using cloudflare full (strict)
+## enabling https traffic
+
+### using cloudflare full (strict)
 
 first of all you need a cloudflare account, to create one go to <https://dash.cloudflare.com/sign-up>, enter your email and password and click on `create account`
 
@@ -40,21 +43,13 @@ If you use free freenom domains like `.ml`, `.ga`, `.ml`, `.cf`, you probably ca
             <li>a.yourdomain.com</li>
             <li>api.yourdomain.com</li>
             <li>assets.yourdomain.com</li>
-            <li>c1.yourdomain.com</li>
-            <li>c2.yourdomain.com</li>
-            <li>c3.yourdomain.com</li>
-            <li>c4.yourdomain.com</li>
-            <li>c5.yourdomain.com</li>
-            <li>c6.yourdomain.com</li>
-            <li>ce.yourdomain.com</li>
-            <li>cho.yourdomain.com</li>
             <li>c.yourdomain.com</li>
+            <li>c4.yourdomain.com</li>
+            <li>ce.yourdomain.com</li>
             <li>yourdomain.com</li>
             <li>i.yourdomain.com</li>
-            <li>map.yourdomain.com</li>
             <li>osu.yourdomain.com</li>
             <li>s.yourdomain.com</li>
-            <li>web.yourdomain.com</li>
         </ul>
         <th>
             <img src="https://github.com/osuAkatsuki/bancho.py/blob/master/.github/images/ssl_cf_6.png" alt="Step 6">
@@ -84,7 +79,7 @@ nano example.com.key
 # paste the content of the private key
 ```
 
-## using an own ssl certificate
+### using an own ssl certificate
 
 ```sh
 # you'll need to change:
